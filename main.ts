@@ -1,24 +1,24 @@
-// Entry program for the make.fun bounty "The agent builds a game from one prompt"
-// (Node 22, standard library only). It copies POST.json from the repository root to
-// /output/POST.json, where the gate reads it. The entry is the X post itself: a native
-// video of an AI agent building a Breakout game from one prompt, ending with make.fun's
-// referral end card. The house reads the post's views and interactions from X; nothing
-// this program writes about the post is scored.
+// Entry runner for the make.fun bounty "The agent builds a game from one prompt".
 //
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for
-// /bot and /output:
-//   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// The real entry is the X post linked in POST.json: a short video of an AI
+// coding agent building a Breakout game from a single prompt and then playing
+// the finished game live. This program's only job is to hand that link to the
+// grader by copying POST.json into the output directory.
+//
+// Paths come from the environment when present so the same file works both in
+// the sealed grader (defaults: /bot and /output) and in a local dry run.
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const botDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
-  copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
-} catch (err) {
-  console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  mkdirSync(outputDir, { recursive: true });
+  copyFileSync(join(botDir, "POST.json"), join(outputDir, "POST.json"));
+  console.log("POST.json copied to the output directory.");
+} catch (error) {
+  console.error("Could not copy POST.json:", error);
   process.exit(1);
 }

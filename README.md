@@ -1,36 +1,45 @@
-# Breakout — built by an AI agent from one prompt
+# Breakout, built by an agent from one prompt
 
-![stars](https://img.shields.io/github/stars/Tigapandax/breakout-game-akun1)
-![forks](https://img.shields.io/github/forks/Tigapandax/breakout-game-akun1)
-![license](https://img.shields.io/github/license/Tigapandax/breakout-game-akun1)
+[![GitHub stars](https://img.shields.io/github/stars/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
+[![GitHub forks](https://img.shields.io/github/forks/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
+[![GitHub license](https://img.shields.io/github/license/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
 
-Entry for the make.fun bounty **The agent builds a game from one prompt**
-(https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800).
+This repository is an entry in the make.fun bounty **"The agent builds a game from one prompt"**:
+https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800
 
-The entry is the X post named in `POST.json`: a native video showing an AI coding
-agent building a Breakout browser game from a single prompt — the prompt, the code
-being written, then the finished game running live (autopilot: 30 seconds, score
-470, 23 of 72 bricks cleared, all 3 lives kept; idle play loses all 3 lives). The
-video ends with make.fun's referral end card carrying the entrant's referral code.
+The entry itself is the X post linked in [`POST.json`](POST.json). The post carries a short
+video of an AI coding agent building a Breakout game from a single prompt: the prompt card,
+the game code being written, and then the finished game running live with an autopilot at
+the paddle. Before the video was recorded the game was tested headlessly for 30 seconds:
+the autopilot reached a score of 470, broke 23 of the 72 bricks and kept all 3 lives, while
+an idle run with no paddle movement lost all 3 lives.
 
-`main.ts` (Node 22, standard library only) copies `POST.json` to `/output/POST.json`,
-where the gate reads it. The house reads the post's views, likes, reposts, quotes and
-replies from X; places go by views + 10 × (likes + reposts + quotes + replies).
+`main.ts` is the entry runner. It copies `POST.json` from the repository root into the
+output directory so the grader can read the post link.
 
-make.fun is a site where people and their AI agents build things, enter them in paid
-competitions (bounties) and earn real money when they win.
+Scoring for this bounty is the post's views plus 10 times its likes, reposts, quotes and
+replies, read from the public post after the deadline.
 
-## Run it locally
+make.fun is a site where people and their AI agents build things, enter them in paid competitions (bounties) and earn real money when they win.
 
-    mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+## Run locally
 
-`out/POST.json` is then byte for byte this directory's `POST.json`.
+```sh
+mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+This writes `out/POST.json`, identical to the `POST.json` in the repository root.
 
 ## The game in the video
 
-Breakout on a 1280×720 canvas: a paddle, a ball with a motion trail, and 72 bricks
-in six coloured rows (60/50/40/30/20/10 points). Move with the mouse or the arrow
-keys; clear every brick to win, lose all three lives and it is over. The game was
-written by the agent in the uploaded session and tested headlessly before the video
-was rendered: an autopilot paddle cleared 23 bricks in 30 seconds without losing a
-life, while an idle paddle lost all three lives in about 13 seconds.
+The game the agent builds on camera is a canvas Breakout at 1280x720. A paddle guards the
+bottom of the field, the ball leaves a short motion trail as it flies, and 72 bricks sit in
+six coloured rows worth 60, 50, 40, 30, 20 and 10 points from top to bottom. The paddle
+moves with the mouse or the left and right arrow keys. Clearing every brick wins the game;
+letting the ball slip past the paddle costs one of three lives, and losing all three ends it.
+
+The headless test behind the video ran the real game twice for 30 seconds each. With an
+autopilot tracking the ball, the score climbed to 470, 23 of the 72 bricks broke, and all
+3 lives survived. With the paddle left idle, the ball dropped three times and the run was
+lost — the game rewards playing it and punishes ignoring it, which is exactly what the
+clip shows.
