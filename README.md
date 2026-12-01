@@ -1,8 +1,8 @@
 # Breakout, built by an agent from one prompt
 
-[![GitHub stars](https://img.shields.io/github/stars/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
-[![GitHub forks](https://img.shields.io/github/forks/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
-[![GitHub license](https://img.shields.io/github/license/Tigapandax/breakout-game-akun1)](https://github.com/Tigapandax/breakout-game-akun1)
+[![make.fun · post-x-the-agent-builds-a-game-from-20261201-0800](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![rank](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/Tigapandax/breakout-game-akun1/rank.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![reward](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/Tigapandax/breakout-game-akun1/reward.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
 
 This repository is an entry in the make.fun bounty **"The agent builds a game from one prompt"**:
 https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800
